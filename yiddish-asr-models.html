@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Open-Source Yiddish ASR Models: Ivrit.ai and Meta's Omni ASR — Chezky's Blog</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Georgia', serif; background: #fafafa; color: #333; line-height: 1.7; }
+        header { background: linear-gradient(135deg, #1a1a2e, #16213e); color: #fff; padding: 3rem 1rem; text-align: center; }
+        header h1 { font-size: 2.8rem; letter-spacing: 2px; margin-bottom: 0.5rem; }
+        header p { font-size: 1.1rem; opacity: 0.8; font-style: italic; }
+        nav { background: #16213e; padding: 0.8rem 1rem; text-align: center; border-top: 1px solid rgba(255,255,255,0.1); }
+        nav a { color: #e0e0e0; text-decoration: none; margin: 0 1.2rem; font-size: 0.95rem; text-transform: uppercase; letter-spacing: 1px; transition: color 0.3s; }
+        nav a:hover { color: #64ffda; }
+        .container { max-width: 800px; margin: 2rem auto; padding: 0 1.5rem; }
+        .back-link { display: inline-block; margin-bottom: 1.5rem; color: #16213e; text-decoration: none; font-size: 0.9rem; letter-spacing: 0.5px; }
+        .back-link:hover { color: #64ffda; }
+        .post { background: #fff; border-radius: 8px; padding: 2.5rem; box-shadow: 0 2px 8px rgba(0,0,0,0.06); border-left: 4px solid #16213e; }
+        .post-date { font-size: 0.85rem; color: #888; margin-bottom: 0.5rem; }
+        .post h1 { font-size: 2rem; margin-bottom: 1.2rem; color: #1a1a2e; line-height: 1.3; }
+        .post h3 { margin-top: 1.5rem; margin-bottom: 0.8rem; color: #1a1a2e; }
+        .post p { color: #555; margin-bottom: 1rem; }
+        .post a { color: #16213e; }
+        .post a:hover { color: #64ffda; }
+        .post ul { margin: 0.5rem 0 1rem 1.5rem; color: #555; }
+        .post li { margin-bottom: 0.4rem; }
+        .model-card { background: #f8f9fa; border-radius: 6px; padding: 1.2rem 1.5rem; margin: 1rem 0; border: 1px solid #eee; }
+        .model-card h4 { color: #1a1a2e; margin-bottom: 0.5rem; font-size: 1.1rem; }
+        .model-card p { margin-bottom: 0.5rem; font-size: 0.95rem; }
+        .tag { display: inline-block; background: #16213e; color: #fff; padding: 0.15rem 0.5rem; border-radius: 4px; font-size: 0.75rem; margin-right: 0.3rem; }
+        .tag.green { background: #2e7d32; }
+        table { width: 100%; border-collapse: collapse; margin: 1rem 0 1.5rem; font-size: 0.9rem; }
+        th, td { padding: 0.6rem 0.8rem; text-align: left; border-bottom: 1px solid #eee; }
+        th { background: #f8f9fa; color: #1a1a2e; font-weight: bold; }
+        footer { text-align: center; padding: 2rem; color: #888; font-size: 0.9rem; border-top: 1px solid #eee; margin-top: 2rem; }
+        @media (max-width: 600px) { header h1 { font-size: 2rem; } .post { padding: 1.5rem; } table { font-size: 0.8rem; } }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Chezky's Blog</h1>
+        <p>Thoughts, ideas, and stories</p>
+    </header>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/#about">About</a>
+        <a href="/#contact">Contact</a>
+    </nav>
+    <div class="container">
+        <a href="/" class="back-link">&larr; Back to Blog</a>
+        <article class="post">
+            <div class="post-date">March 24, 2026</div>
+            <h1>Open-Source Yiddish ASR Models: Ivrit.ai and Meta's Omni ASR</h1>
+
+            <p>Yiddish speakers have historically been underserved by speech recognition technology. That's changing fast. Two major efforts — <a href="https://github.com/ivrit-ai/ivrit.ai">Ivrit.ai</a>'s dedicated Yiddish Whisper models and <a href="https://ai.meta.com/blog/omnilingual-asr-advancing-automatic-speech-recognition/">Meta's Omnilingual ASR</a> — are making open-source Yiddish automatic speech recognition a reality. Here's a rundown of what's available today.</p>
+
+            <h3>Ivrit.ai: Purpose-Built Yiddish Whisper Models</h3>
+
+            <p><a href="https://huggingface.co/ivrit-ai">Ivrit.ai</a> is an open-source initiative originally focused on Hebrew speech AI that has expanded into Yiddish. They've fine-tuned OpenAI's Whisper models specifically for Yiddish using crowd-sourced datasets, including Wikipedia article recordings and WhatsApp voice messages (~19 hours of real-world Yiddish audio).</p>
+
+            <div class="model-card">
+                <h4>ivrit-ai/yi-whisper-large-v3-turbo</h4>
+                <p><span class="tag green">Yiddish</span> <span class="tag">Apache-2.0</span> <span class="tag">~0.8B params</span></p>
+                <p>Fine-tuned from Whisper Large v3 Turbo. Faster inference, good for real-time applications. The language token must be explicitly set to Yiddish (language detection is degraded after fine-tuning).</p>
+                <p><a href="https://huggingface.co/ivrit-ai/yi-whisper-large-v3-turbo">View on HuggingFace &rarr;</a></p>
+            </div>
+
+            <div class="model-card">
+                <h4>ivrit-ai/yi-whisper-large-v3</h4>
+                <p><span class="tag green">Yiddish</span> <span class="tag">Apache-2.0</span> <span class="tag">~2B params</span></p>
+                <p>Fine-tuned from the full Whisper Large v3. Larger and likely more accurate than the turbo variant, but slower. Same training data — crowd-sourced Yiddish recordings interleaved at a 0.915:0.085 ratio between recital and WhatsApp datasets.</p>
+                <p><a href="https://huggingface.co/ivrit-ai/yi-whisper-large-v3">View on HuggingFace &rarr;</a></p>
+            </div>
+
+            <p>Ivrit.ai also maintains a full <a href="https://huggingface.co/ivrit-ai">HuggingFace collection</a> with 12 items including models and the crowd-sourced training datasets — everything is open and available for further research.</p>
+
+            <h3>Meta's Omnilingual ASR (OmniASR)</h3>
+
+            <p>Meta's <a href="https://github.com/facebookresearch/omnilingual-asr">Omnilingual ASR</a>, released in late 2025, is one of the most ambitious multilingual speech recognition efforts ever. It combines a wav2vec2 encoder with an LLM decoder, pre-trained on ~4.3 million hours of multilingual audio spanning 1,600+ languages with supervised data — and extending to 5,400+ languages via zero-shot in-context learning.</p>
+
+            <div class="model-card">
+                <h4>facebook/omniASR-LLM-7B</h4>
+                <p><span class="tag green">1,600+ languages</span> <span class="tag">Apache-2.0</span> <span class="tag">7B params</span></p>
+                <p>The flagship model. Uses a hybrid wav2vec2 encoder + LLM transformer decoder architecture. Achieves under 10 CER (Character Error Rate) for 78% of supported languages. Also available in smaller sizes (300M+).</p>
+                <p><a href="https://huggingface.co/facebook/omniASR-LLM-7B">View on HuggingFace &rarr;</a></p>
+            </div>
+
+            <p>Yiddish (language code <code>yid_Hebr</code>) is very likely supported given the massive language coverage. You can verify programmatically using Meta's provided language list.</p>
+
+            <h3>Meta MMS: The Multilingual Speech Pioneer</h3>
+
+            <p>Before OmniASR, Meta released <a href="https://ai.meta.com/blog/multilingual-model-speech-recognition/">MMS (Massively Multilingual Speech)</a> — a wav2vec2-based model covering 1,162 languages with lightweight per-language adapter layers.</p>
+
+            <div class="model-card">
+                <h4>facebook/mms-1b-all</h4>
+                <p><span class="tag green">Yiddish (ydd)</span> <span class="tag">CC-BY-NC 4.0</span> <span class="tag">1B params</span></p>
+                <p>Load the Yiddish adapter with <code>model.load_adapter("ydd")</code>. Each language adapter is only ~2.5M parameters. Note: training data is primarily from religious text recordings, so performance on colloquial Yiddish may vary.</p>
+                <p><a href="https://huggingface.co/facebook/mms-1b-all">View on HuggingFace &rarr;</a></p>
+            </div>
+
+            <h3>Comparison</h3>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Model</th>
+                        <th>Params</th>
+                        <th>Yiddish</th>
+                        <th>License</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>yi-whisper-large-v3-turbo</td>
+                        <td>~0.8B</td>
+                        <td>Dedicated</td>
+                        <td>Apache-2.0</td>
+                    </tr>
+                    <tr>
+                        <td>yi-whisper-large-v3</td>
+                        <td>~2B</td>
+                        <td>Dedicated</td>
+                        <td>Apache-2.0</td>
+                    </tr>
+                    <tr>
+                        <td>facebook/mms-1b-all</td>
+                        <td>1B</td>
+                        <td>Adapter (ydd)</td>
+                        <td>CC-BY-NC 4.0</td>
+                    </tr>
+                    <tr>
+                        <td>facebook/omniASR-LLM-7B</td>
+                        <td>7B</td>
+                        <td>Very likely</td>
+                        <td>Apache-2.0</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Which Should You Use?</h3>
+
+            <p><strong>For dedicated Yiddish ASR:</strong> Start with Ivrit.ai's yi-whisper models. They're specifically fine-tuned on real Yiddish audio and are the most targeted option. The turbo variant is great for speed; the full v3 for accuracy.</p>
+
+            <p><strong>For multilingual pipelines:</strong> Meta's MMS (<code>mms-1b-all</code>) gives you Yiddish support alongside 1,161 other languages with a simple adapter swap. OmniASR is the newest and most powerful option if you need cutting-edge performance across many languages.</p>
+
+            <p>The fact that multiple open-source Yiddish ASR options now exist — from both community-driven projects and major research labs — is a significant milestone. Yiddish is no longer a forgotten language in the speech AI landscape.</p>
+        </article>
+    </div>
+    <footer>
+        <p>&copy; 2026 Chezky's Blog. All rights reserved.</p>
+    </footer>
+</body>
+</html>

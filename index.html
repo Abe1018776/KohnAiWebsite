@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chezky's Blog</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Georgia', serif;
+            background: #fafafa;
+            color: #333;
+            line-height: 1.7;
+        }
+        header {
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            color: #fff;
+            padding: 3rem 1rem;
+            text-align: center;
+        }
+        header h1 {
+            font-size: 2.8rem;
+            letter-spacing: 2px;
+            margin-bottom: 0.5rem;
+        }
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.8;
+            font-style: italic;
+        }
+        nav {
+            background: #16213e;
+            padding: 0.8rem 1rem;
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+        nav a {
+            color: #e0e0e0;
+            text-decoration: none;
+            margin: 0 1.2rem;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: color 0.3s;
+        }
+        nav a:hover { color: #64ffda; }
+        .container {
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+        }
+        .post {
+            background: #fff;
+            border-radius: 8px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+            border-left: 4px solid #16213e;
+        }
+        .post-date {
+            font-size: 0.85rem;
+            color: #888;
+            margin-bottom: 0.5rem;
+        }
+        .post h2 {
+            font-size: 1.6rem;
+            margin-bottom: 0.8rem;
+            color: #1a1a2e;
+        }
+        .post p {
+            color: #555;
+            margin-bottom: 1rem;
+        }
+        .read-more {
+            display: inline-block;
+            color: #16213e;
+            font-weight: bold;
+            text-decoration: none;
+            border-bottom: 2px solid #64ffda;
+            padding-bottom: 2px;
+            transition: color 0.3s;
+        }
+        .read-more:hover { color: #64ffda; }
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: #888;
+            font-size: 0.9rem;
+            border-top: 1px solid #eee;
+            margin-top: 2rem;
+        }
+        @media (max-width: 600px) {
+            header h1 { font-size: 2rem; }
+            .post { padding: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Chezky's Blog</h1>
+        <p>Thoughts, ideas, and stories</p>
+    </header>
+    <nav>
+        <a href="/">Home</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+    </nav>
+    <div class="container">
+        <article class="post">
+            <div class="post-date">March 24, 2026</div>
+            <h2>Open-Source Yiddish ASR Models: Ivrit.ai and Meta's Omni ASR</h2>
+            <p>Yiddish speakers have historically been underserved by speech recognition technology. That's changing fast — with dedicated Whisper fine-tunes from Ivrit.ai and Meta's massive multilingual models now supporting Yiddish.</p>
+            <a href="/yiddish-asr-models.html" class="read-more">Read more</a>
+        </article>
+
+        <article class="post">
+            <div class="post-date">March 19, 2026</div>
+            <h2>Google Stitch: Design UIs with Just Your Words</h2>
+            <p>Google just launched Stitch — an AI-powered UI design tool from Google Labs that turns plain text prompts, sketches, or screenshots into full responsive user interfaces. They're calling it "vibe design."</p>
+            <a href="/google-stitch.html" class="read-more">Read more</a>
+        </article>
+
+        <article class="post">
+            <div class="post-date">March 6, 2026</div>
+            <h2>GPT-5.4 is Now Available</h2>
+            <p>The most capable and efficient model for professional work — combining coding, computer use, improved vision, and a 1M-token context window.</p>
+            <a href="/gpt-54.html" class="read-more">Read more</a>
+        </article>
+
+        <article class="post">
+            <div class="post-date">March 6, 2026</div>
+            <h2>Welcome to My Blog</h2>
+            <p>Welcome! This is the beginning of something new. I'm excited to share my thoughts, projects, and experiences here.</p>
+            <a href="/welcome.html" class="read-more">Read more</a>
+        </article>
+    </div>
+
+    <section id="about" class="container">
+        <div class="post">
+            <h2>About</h2>
+            <p>Hi, I'm Chezky. Welcome to my corner of the internet. This blog is where I share what I'm working on and thinking about.</p>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Chezky's Blog. All rights reserved.</p>
+    </footer>
+</body>
+</html>
